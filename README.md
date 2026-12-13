@@ -2,6 +2,10 @@
 
 A .NET CLI tool for LLM-based coding agents to interact with the **Quotation Factory API** via Bearer token authentication. Includes 87 agent skill documents covering the full quoting workflow, configuration, interactive UI guides, per-page Settings references, and 656 validated API endpoint references.
 
+## Agent Runtime RFQ intake
+
+Use the [DEV intake client and agent](runtime-intake/README.md) for party-scoped customer lookup, project preparation, operator-confirmed project creation, quotation PDF previews, and confirmed delivery-term changes. Discover the tools offline with `node runtime-intake/bridge.mjs list`.
+
 ## Features
 
 - **API Discovery** — `qfc api discover` lists all endpoints grouped by tag, with `--search`, `--tag`, `--method`, and `--compact` filters. Compact mode outputs one line per endpoint for minimal context window usage.
@@ -13,7 +17,7 @@ A .NET CLI tool for LLM-based coding agents to interact with the **Quotation Fac
 - **Dry-run validation** — `--dry-run` on POST/PUT validates request body against the OpenAPI schema without sending.
 - **File uploads** — `--file` and `--form` options for multipart/form-data uploads (geometry files, engineering drawings).
 - **Browser OAuth auth** — persistent access and refresh tokens via `qfc auth login`, renewed shortly before expiry. Manual non-refreshable tokens remain available via `qfc auth set-token` or `QFC_ACCESS_TOKEN`.
-- **Unattended service auth** — `qfc auth login --client-id <id> --client-secret <secret>` persists a party-scoped service credential and reuses its access token across commands until near expiry. Environment-only `QFC_CLIENT_ID`/`QFC_CLIENT_SECRET` remains diskless.
+- **Unattended service auth** — `qfc auth login --client-id <id> --client-secret <secret>` persists a party-scoped service credential and reuses its access token across commands until near expiry. `QFC_CLIENT_ID`/`QFC_CLIENT_SECRET` env vars are never written to disk; their access token is cached per credential across commands too (`QFC_M2M_TOKEN_CACHE=memory` keeps it in memory only).
 - **Live UI preview** — `qfc serve` reverse-proxies the Rhodium24 web app through localhost with automatic Auth0 authentication. Factory mode (full UI) or portal mode (`--party-id` for self-service buyer view). Multi-layer caching (persistent disk cache, HTML cache, speculative API prefetch) — page loads in ~500ms with warm cache.
 - **MCP 2.0 server** — `qfc mcp` exposes the API to any MCP client (Claude Desktop, Cursor, VS Code) via the official ModelContextProtocol C# SDK v2 (protocol revision 2026-07-28). Meta-tools (`discover_endpoints`, `describe_endpoint`, `get_schema`, `call_api`) are access-scoped to server surfaces (contributor / admin / system). Runs over **stdio** (stored token) or **HTTP as an OAuth 2.1 resource server** (`--http`) that validates callers' Auth0 JWTs and forwards them downstream.
 - **Run as an OS service** — `qfc service install` registers a long-running server (`mcp --http` or `serve`) as a **Windows service** or **systemd unit**, starting on boot and restarting on failure. `--print` previews the definition for both platforms without elevation.
