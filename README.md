@@ -122,6 +122,12 @@ Or use environment variables (also supported via a `.env` file in the project ro
 
 Configuration precedence (highest to lowest): environment variables > `.env` file > `settings.json` > auto-cache > remote fetch.
 
+### Material assignment diagnostics
+
+On built-in QF backends, `api post` and `api batch` automatically report material assignment outcomes through the authenticated QF API. Reports include workspace and project IDs, CLI version, a random invocation ID, outcome counts and fixed reason codes. They exclude article codes, part IDs and request bodies.
+
+Run `qfc telemetry off` to disable reporting for the current user across all environments. Use `qfc telemetry on` to re-enable it, `qfc telemetry` to check the effective setting, or `qfc telemetry --help` for details. The environment opt-outs `QFC_MATERIAL_TELEMETRY=off`, `DO_NOT_TRACK=1` and `OTEL_SDK_DISABLED=true` take precedence.
+
 ### Discover and Describe Endpoints
 
 ```bash
